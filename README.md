@@ -32,7 +32,7 @@
 
 ## How fast
 
-<img alt="Opening folders: dashfiles against File Explorer, Files, Arke and Sigma" src="docs/readme/compare-speed.png" width="100%">
+<img alt="Opening folders: DashFiles against File Explorer, Files, Arke and Sigma" src="docs/readme/compare-speed.png" width="100%">
 
 A folder of 100,000 files opens in 101 ms while dashfiles runs in the background (Settings › dashfiles and Windows), and in 237 ms from a
 cold start of the app; File Explorer takes 1.15 s. dashfiles was the fastest of every file manager we measured, Arke included,
@@ -149,7 +149,7 @@ official UnRAR (decode and check every CRC, archives in the file cache):
 
 #### Copying
 
-<img alt="Copying: dashfiles against File Explorer, robocopy, FastCopy and TeraCopy" src="docs/readme/copy-speed.png" width="100%">
+<img alt="Copying: DashFiles against File Explorer, robocopy, FastCopy and TeraCopy" src="docs/readme/copy-speed.png" width="100%">
 
 From one NVMe SSD to another (C: to E:), each tool until it says it is done, median of three:
 
@@ -315,32 +315,6 @@ does: right-click › **Send with Ferry**. Off until you turn it on in Settings 
   Windows Firewall may ask about Ferry: allow it for private networks.
 
 </details>
-
-## HyperDownload
-
-dashfiles' own download manager, an add-on: Settings › Add-ons › HyperDownload › **Install**. One
-file over many connections at once, paused and resumed where it stopped, torrents and magnet links,
-a Downloads page, and videos that play in DirectLook before they have finished. It is a separate
-program ([source](https://github.com/gelenmedya/hyperdownload), MIT), downloaded only when you click
-Install, checked against its SHA-256 first, and removable at any time.
-
-## Add-ons
-
-Settings › Add-ons has more, installed the same way. Made by us (MIT):
-
-- **hyperdrive**: cloud folders through rclone, Google Drive, OneDrive, Dropbox and the rest
-  ([source](https://github.com/gelenmedya/hyperdrive)).
-- **hypersnip**: screen snips you mark up before you copy them (arrows, shapes, text, numbers, blur,
-  spotlight, crop) and short GIFs ([source](https://github.com/gelenmedya/hypersnip)).
-- **HyperTask**: a task manager whose window never hangs, which the Dock can open instead of
-  Windows' Task Manager ([source](https://github.com/gelenmedya/hypertask)).
-- **RustyEQ**: a tone control for all of Windows, with bass, treble, width and a parametric curve
-  ([source](https://github.com/gelenmedya/rustyeq)).
-- **inalterm**: a GPU terminal for Windows, experimental ([source](https://github.com/gelenmedya/inalterm)).
-
-Add-ons from the community are listed beside them, each marked Community, with its source. The page
-is a store: a list whose rows open for details, with a Themes part that installs a colour theme and
-applies it.
 
 ## On Windows: HyperGlass (GPU only), the Dock and the desktop
 

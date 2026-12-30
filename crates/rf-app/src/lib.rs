@@ -2482,13 +2482,13 @@ pub fn main() {
         installer::set_update_channel(cx.global::<settings::Settings>().beta_updates);
         installer::spawn_checks(cx, |cx| cx.refresh_windows());
         // add-on updates: looked for in the background, offered in the status bar (or installed, when the user wants that)
-        if !bar_preview {
+        if addons_page::ENABLED && !bar_preview {
             addons_page::start_checks(cx);
         }
         // The add-ons move out of dashfiles' own folder, where an update ended them (see `addons::root`); HyperDownload's browser
         // registration then names its new place. Otherwise that registration is written again only when an older dashfiles
         // wrote it without an extension id this one knows.
-        if std::env::var_os("DASHFILES_MULTI_INSTANCE").is_none() && !bar_preview {
+        if addons_page::ENABLED && std::env::var_os("DASHFILES_MULTI_INSTANCE").is_none() && !bar_preview {
             let _ = std::thread::Builder::new().name("hd-host".into()).spawn(|| {
                 if addons::move_out_of_the_app_folder().iter().any(|id| id == hyperdownload::ID) {
                     hyperdownload::register_host();

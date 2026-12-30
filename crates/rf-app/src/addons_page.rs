@@ -25,6 +25,9 @@ use crate::settings_view::{button, card, steps_card};
 use crate::t;
 use crate::theme::Palette;
 
+/// Master switch for the add-on store and background add-on checks (disabled for now).
+pub const ENABLED: bool = false;
+
 /// An install or update under way: the bytes so far and in all, and its cancel switch.
 struct Busy {
     done: Arc<AtomicU64>,
@@ -140,6 +143,9 @@ fn addons_installed_first(list: &[AddonInfo], mut shown: Vec<usize>, installed: 
 
 /// Which add-ons come first is taken again from what is known to be installed now (see `State::addon_first`).
 pub(crate) fn start_addon_order(cx: &mut App) {
+    if !ENABLED {
+        return;
+    }
     let st = state(cx);
     st.addon_first = st.installed_cache.iter().filter(|(_, (_, have))| have.is_some()).map(|(id, _)| id.clone()).collect();
 }
@@ -383,6 +389,9 @@ fn ensure_addon_search(window: &mut Window, cx: &mut App) {
 /// The add-on a link on a web page names: its row open, and the list searched for it at the next draw (the box needs the window). An id
 /// that is not in the list finds nothing, as a word typed there would. It installs nothing.
 pub(crate) fn show_card(id: &str, cx: &mut App) {
+    if !ENABLED {
+        return;
+    }
     let st = state(cx);
     st.open = Some(id.to_string());
     st.wanted = Some(id.to_string());
@@ -832,12 +841,18 @@ static WAITING: std::sync::Mutex<Vec<AddonInfo>> = std::sync::Mutex::new(Vec::ne
 
 /// The first add-on update waiting, as "hyperdownload 0.3.0", for the status bar.
 pub fn update_waiting() -> Option<String> {
+    if !ENABLED {
+        return None;
+    }
     WAITING.lock().ok()?.first().map(|i| format!("{} {}", i.name, i.version))
 }
 
 /// Starts the background checks for add-on updates. (A test copy with its own `DASHFILES_CONFIG_DIR` has its own add-ons there,
 /// so it checks and updates only those; `DASHFILES_ADDONS_MANIFEST` gives it a list of its own.)
 pub fn start_checks(cx: &mut App) {
+    if !ENABLED {
+        return;
+    }
     cx.spawn(async move |cx| {
         cx.background_executor().timer(std::time::Duration::from_secs(30)).await;
         loop {
@@ -1317,6 +1332,9 @@ fn page_of(id: &str) -> Option<crate::settings_nav::Sub> {
 
 /// Whether an add-on's page is shown: the add-on is installed (as last read) and has settings on this system.
 pub(crate) fn has_page(sub: crate::settings_nav::Sub) -> bool {
+    if !ENABLED {
+        return false;
+    }
     PAGES.iter().position(|x| x.1 == sub).is_some_and(|i| has_settings(PAGES[i].0) && PAGES_INSTALLED.load(Ordering::Relaxed) & (1 << i) != 0)
 }
 
@@ -1330,6 +1348,9 @@ fn note_installed(id: &str) {
 /// Reads again which add-ons with a page are installed, off the interface thread, when one was installed or removed since the
 /// last read (and once at the start); the window is drawn again if that changed.
 pub(crate) fn watch_pages(cx: &mut App) {
+    if !ENABLED {
+        return;
+    }
     let now = addons::CHANGES.load(Ordering::Relaxed);
     if PAGES_READ_AT.swap(now, Ordering::Relaxed) == now {
         return;

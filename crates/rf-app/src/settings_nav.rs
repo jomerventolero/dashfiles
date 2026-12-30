@@ -246,6 +246,19 @@ pub fn cat_of(sub: Sub) -> Cat {
 /// Windows' shell), and their pages were empty: they are left out of the list, the search and the links to them.
 /// An add-on's page is there only while the add-on is installed (design 1.10: the store's row says what it adds).
 pub fn on_this_system(sub: Sub) -> bool {
+    if !crate::addons_page::ENABLED
+        && matches!(
+            sub,
+            Sub::Addons
+                | Sub::AddonHyperDownload
+                | Sub::AddonHyperTask
+                | Sub::AddonInalterm
+                | Sub::AddonHypersnip
+                | Sub::AddonHyperdrive
+        )
+    {
+        return false;
+    }
     if crate::addons_page::id_of_page(sub).is_some() {
         return crate::addons_page::has_page(sub);
     }
