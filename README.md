@@ -30,32 +30,6 @@
   <a href="#linux-beta"><img alt="Linux (beta)" src="https://img.shields.io/badge/Linux_(beta)-1E293B?style=for-the-badge&logo=linux&logoColor=white"></a>
 </p>
 
-<p align="center">
-  <b>English</b> ·
-  <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
-  <a href="docs/readme/README.zh-TW.md">繁體中文</a> ·
-  <a href="docs/readme/README.ja.md">日本語</a> ·
-  <a href="docs/readme/README.de.md">Deutsch</a> ·
-  <a href="docs/readme/README.hi.md">हिंदी</a> ·
-  <a href="docs/readme/README.ml.md">മലയാളം</a> ·
-  <a href="docs/readme/README.gu.md">ગુજરાતી</a> ·
-  <a href="docs/readme/README.es.md">Español</a> ·
-  <a href="docs/readme/README.fr.md">Français</a> ·
-  <a href="docs/readme/README.ar.md">العربية</a> ·
-  <a href="docs/readme/README.fa.md">فارسی</a> ·
-  <a href="docs/readme/README.pt-BR.md">Português (Brasil)</a> ·
-  <a href="docs/readme/README.ru.md">Русский</a> ·
-  <a href="docs/readme/README.tr.md">Türkçe</a> ·
-  <a href="docs/readme/README.ko.md">한국어</a> ·
-  <a href="docs/readme/README.it.md">Italiano</a> ·
-  <a href="docs/readme/README.pl.md">Polski</a> ·
-  <a href="docs/readme/README.uk.md">Українська</a> ·
-  <a href="docs/readme/README.id.md">Bahasa Indonesia</a> ·
-  <a href="docs/readme/README.vi.md">Tiếng Việt</a> ·
-  <a href="docs/readme/README.nl.md">Nederlands</a> ·
-  <a href="docs/readme/README.uz.md">Oʻzbekcha</a>
-</p>
-
 ## How fast
 
 <img alt="Opening folders: dashfiles against File Explorer, Files, Arke and Sigma" src="docs/readme/compare-speed.png" width="100%">
@@ -430,55 +404,42 @@ its own release. Apple silicon and Intel Macs with macOS 26 (Tahoe). It updates 
 
 The file manager on Linux, from the same code: tabs, dual pane, the views, archives as folders,
 DirectLook on <kbd>Space</kbd>, search and Freedesktop icon themes, on Wayland and X11. Packages for
-x86-64 and ARM come with every release: a .deb (Debian, Ubuntu), an .rpm (Fedora, openSUSE) and an
-AppImage for the rest, on the [Releases](https://github.com/jomerventolero/dashfiles/releases) page. The
-Dock, the desktop and the other shell parts are Windows only. Known so far: on some Intel graphics the
-text shows as white squares ([#4156](https://github.com/jomerventolero/dashfiles/issues/4156)). Reports
-are welcome in the #linux-beta channel on [Discord](https://github.com/jomerventolero/dashfiles/discussions) or as an issue.
+x86-64 are built for every release: a `.deb` (Debian, Ubuntu), an `.rpm` (Fedora, openSUSE), an
+`AppImage`, and a `.tar.gz` archive on the [Releases](https://github.com/jomerventolero/dashfiles/releases) page.
+The Dock, the desktop and the other shell parts are Windows only. Report bugs or feedback in
+[GitHub Issues](https://github.com/jomerventolero/dashfiles/issues).
 
 ## Install
 
-> **Only download dashfiles from this repository's Releases, [dashfiles.app](https://dashfiles.app), Scoop, Homebrew or [SourceForge](https://github.com/jomerventolero/dashfiles/releases).** dashfiles.org and other look-alike sites are not ours: dashfiles.org serves a copy with a hidden cryptocurrency miner ([#1204](https://github.com/jomerventolero/dashfiles/issues/1204)).
+> **Download DashFiles only from this repository's [GitHub Releases](https://github.com/jomerventolero/dashfiles/releases)** and verify downloads against `SHA256SUMS.txt`.
 
-**Windows.** [Download dashfiles-win-Setup.exe](https://github.com/jomerventolero/dashfiles/releases/latest/download/dashfiles-win-Setup.exe)
-(about 50 MB) and open it. If Windows says "Windows protected your PC", click **More info**, then
-**Run anyway**: the installer isn't code-signed yet, and every release is scanned on
-[VirusTotal](https://www.virustotal.com) (the reports are linked at the end of its release notes).
-dashfiles opens by itself and is in your Start menu. No administrator password; updates install
-quietly in the background.
+**Windows (`x86_64`).** Download `dashfiles-win-Setup.exe` from [Releases](https://github.com/jomerventolero/dashfiles/releases)
+and run it. If Windows SmartScreen says "Windows protected your PC", click **More info**, then
+**Run anyway** (the binaries are currently unsigned). DashFiles installs per user with no administrator
+password required and adds itself to the Start menu.
 
-**macOS (beta).** [Download dashfiles-mac.dmg](https://github.com/jomerventolero/dashfiles/releases/latest/download/dashfiles-mac.dmg),
-open it and drag dashfiles to Applications. It is signed and notarized by Apple, so it opens like any
-other Mac app.
-Or with [Homebrew](https://brew.sh), from its own [tap](https://github.com/jomerventolero/homebrew-dashfiles):
-
-```
-brew install --cask jomerventolero/dashfiles/dashfiles
-```
+**Linux (`x86_64`).** Download one of the following from [Releases](https://github.com/jomerventolero/dashfiles/releases):
+- **AppImage:** `dashfiles-<version>-x86_64.AppImage` (`chmod +x` and run)
+- **Debian / Ubuntu:** `dashfiles_<version>_amd64.deb` (`sudo apt install ./dashfiles_*.deb`)
+- **Fedora / openSUSE:** `dashfiles-<version>-1.x86_64.rpm` (`sudo dnf install ./dashfiles-*.rpm`)
+- **Archive:** `dashfiles-v<version>-linux-x86_64.tar.gz`
 
 <details>
-<summary><b>Scoop, portable, ARM64, default file manager, uninstalling</b></summary>
+<summary><b>Portable, default file manager, uninstalling</b></summary>
 
-**With [Scoop](https://scoop.sh):**
+**Portable (Windows):** Download `dashfiles-v<version>-windows-x86_64-portable.zip` or `dashfiles-win-Portable.zip`
+from the [Releases](https://github.com/jomerventolero/dashfiles/releases) page. You can run `install.ps1` inside the standalone
+portable zip to install it for your user. Windows 11 is recommended; DashFiles also runs on Windows 10, where a few
+Windows 11 looks (such as Mica) fall back to a plain one.
 
-```powershell
-scoop bucket add dashfiles https://github.com/jomerventolero/scoop-dashfiles
-scoop install dashfiles/dashfiles
-```
+**Folders and <kbd>Win</kbd>+<kbd>E</kbd> in DashFiles:** turn on Settings › DashFiles and Windows ›
+**Open folders, Win+E and File Explorer in DashFiles**. You can turn it off any time.
 
-**Portable or ARM64:** a portable zip and an ARM64 installer (`dashfiles-win-arm64-Setup.exe`) are
-on the [Releases](https://github.com/jomerventolero/dashfiles/releases) page. Windows 11 is recommended; dashfiles
-also runs on Windows 10, where it is tested less and a few Windows 11 looks (such as Mica) fall back to a plain one.
-Linux packages (.deb, .rpm and AppImage, for x86-64 and ARM) are on the same page: see [Linux (beta)](#linux-beta).
-
-**Folders and <kbd>Win</kbd>+<kbd>E</kbd> in dashfiles:** turn on Settings › dashfiles and Windows ›
-**Open folders, Win+E and File Explorer in dashfiles**. You can turn it off any time.
-
-**Uninstall** like any app, from Windows Settings › Apps. Everything dashfiles changed goes back to
+**Uninstall** like any app, from Windows Settings › Apps. Everything DashFiles changed goes back to
 File Explorer.
 
-**Open/Save dialogs in other apps fail or crash** after dashfiles' files were removed without an
-uninstall (a virus scanner, a broken update)? Starting dashfiles again fixes it. If it no longer
+**Open/Save dialogs in other apps fail or crash** after DashFiles' files were removed without an
+uninstall (a virus scanner, a broken update)? Starting DashFiles again fixes it. If it no longer
 starts, this PowerShell command gives every app Windows' own dialog back:
 
 ```powershell
@@ -486,7 +447,7 @@ Remove-Item -Recurse "HKCU:\Software\Classes\CLSID\{DC1C5A9C-E88A-4dde-A5A1-60F8
 ```
 
 **No folder opens any more** ("Windows cannot access the specified device, path, or file") after a
-virus scanner removed dashfiles' files? The entry that sends folders to dashfiles is still there and
+virus scanner removed DashFiles' files? The entry that sends folders to DashFiles is still there and
 points at a program that is gone. Open PowerShell (Win+R, `powershell`) and give folders back to File
 Explorer:
 
@@ -519,8 +480,7 @@ cd dashfiles
 
 </details>
 
-**Questions or ideas?** Come say hi on [Discord](https://github.com/jomerventolero/dashfiles/discussions), or visit
-[dashfiles.app](https://dashfiles.app).
+**Questions or ideas?** Open a discussion in [GitHub Discussions](https://github.com/jomerventolero/dashfiles/discussions) or report a bug in [GitHub Issues](https://github.com/jomerventolero/dashfiles/issues).
 
 ## Under the hood
 
@@ -589,78 +549,18 @@ to it.
 
 </details>
 
-<details>
-<summary><b>How it is made</b></summary>
-
-dashfiles is written with AI coding tools, and that is no secret. One developer decides what gets
-built and how it should behave, tries each change on a real PC (two monitors, everyday work) and
-turns down what doesn't hold up. The AI writes much of the code; it doesn't decide what ships.
-
-What keeps that honest:
-
-- **Tests.** More than 4,000 automated tests run before every change is pushed.
-- **Measurements.** The speed numbers come from a test built into the app (Settings › System › Diagnostics),
-  so anyone can check them on their own machine.
-- **Reports.** Bugs come from the people who use it. Each issue gets an answer, the fix is made in
-  the open, and the person who reported it is asked to try it before it is closed.
-- **The code.** All of it is here under the MIT license, to read and to judge.
-
-Why Rust: a file manager has to stay fast with 100,000 files in a folder and must never lose anyone's
-data. Rust gives speed without a garbage collector and rules out whole classes of crashes before they
-ship. dashfiles is a new app written from scratch, not a rewrite of Explorer; it runs next to
-Explorer and changes nothing of Windows on disk.
-
-</details>
-
-## Status
-
-dashfiles is young, and its author uses it every day in place of Explorer. The macOS app is a first
-beta on the same core, and a Linux port is growing on main. Bug reports and pull requests are welcome.
-
-## In the press
-
-- [Windows File Explorer can't keep up with this snappy, open-source file manager, and it even replaces the taskbar](https://www.xda-developers.com/this-snappy-open-source-file-manager-even-fixes-the-windows-taskbar/), XDA Developers, December 2026
-- [Windows File Explorer feels boring after switching to this free, open-source file manager](https://www.howtogeek.com/windows-file-explorer-boring-switching-to-free-open-source-file-manager/), How-To Geek, December 2026
-- [DashFiles for Windows 11: File Explorer Alternative Adds Dual Panes, Fast Previews and Malware Warnings](https://windowsforum.com/news/dashfiles-for-windows-11-file-explorer-alternative-adds-dual-panes-fast-previews-and-malware-warnings.456774/), WindowsForum, December 2026
-- [Explorateur de Windows : 3 alternatives open source à découvrir](https://www.it-connect.fr/3-alternatives-explorateur-fichiers-windows/), IT-Connect, December 2026
-
-## Listed on
-
-- [AlternativeTo](https://alternativeto.net/software/dashfiles/about/), as an alternative to File Explorer
-- [TechSpot Downloads](https://www.techspot.com/downloads/7958-dashfiles.html)
-- [Awesome GPUI](https://github.com/zed-industries/awesome-gpui#productivity), in the Productivity section
-- [Awesome Rust](https://github.com/rust-unofficial/awesome-rust#file-manager), in the File manager section
-- [Scoop](https://scoop.sh), from its own bucket (see [Install](#install))
-- [Homebrew](https://brew.sh), from its own tap (see [Install](#install))
-
-## Contributors
-
-More than a hundred people have sent code to dashfiles. The ones who have done the most so far: [oakawol](https://github.com/oakawol), [denfry](https://github.com/denfry), [ElectroUndead](https://github.com/ElectroUndead), [pham-noah](https://github.com/pham-noah), [MSedgeMC](https://github.com/MSedgeMC), [NKrN2](https://github.com/NKrN2), [jokwa135](https://github.com/jokwa135), [ericplane](https://github.com/ericplane), [EgeKayseri](https://github.com/EgeKayseri), [RightFS](https://github.com/RightFS), [Ruchir317](https://github.com/Ruchir317), [JosueMeserom](https://github.com/JosueMeserom).
-
-They found and reported security problems privately, so they could be fixed before anyone else knew: [Ruchir317](https://github.com/Ruchir317), [ericplane](https://github.com/ericplane), [nqt-mnm](https://github.com/nqt-mnm), [Liam-G](https://github.com/Liam-G), [AlvistCruise](https://github.com/AlvistCruise), [pmrochen](https://github.com/pmrochen).
-
-Everyone who opened an issue, tested a beta or answered someone on Discord is part of this too. The full list is on [GitHub](https://github.com/jomerventolero/dashfiles/graphs/contributors).
-
-## Supporters
-
-dashfiles is free and stays free. These people support its work on [GitHub Sponsors](https://github.com/jomerventolero/dashfiles) and [Buy Me a Coffee](https://buymeacoffee.com/ozerguzel). Thank you!
-
-- [mul0095](https://github.com/mul0095)
-- [nqt-mnm](https://github.com/nqt-mnm)
-- Rayzurbock
-
 ## Thanks
 
-dashfiles stands on other people's work, and borrowed a lot of ideas along the way.
+DashFiles stands on other people's work, and builds on great open-source tools.
 
 [Files](https://github.com/files-community/Files) showed what a modern file manager for Windows can
-be. Its feature set was our checklist, its settings and layout shaped ours, and its approach to
-replacing Explorer as the default file manager guided ours. Thank you to the Files community.
+be. Its feature set, settings, layout, and approach to replacing Explorer as the default file manager
+shaped DashFiles. Thank you to the Files community.
 
 [GPUI](https://gpui.rs), the UI framework of the [Zed](https://github.com/zed-industries/zed) editor,
-draws every pixel of dashfiles on Windows on the GPU and makes a window this fast possible. Thank you
+draws every pixel of DashFiles on Windows on the GPU and makes a window this fast possible. Thank you
 to the Zed team for building it and sharing it, and to [Longbridge](https://github.com/longbridge)
-for the components we used in earlier versions.
+for the components used in earlier versions.
 
 DirectLook follows the idea of macOS Quick Look, and [QuickLook](https://github.com/QL-Win/QuickLook)
 by Paddy Xu, which brought it to Windows first. rarchive learned the RAR format from the UnRAR source
@@ -676,25 +576,7 @@ Built with [windows-rs](https://github.com/microsoft/windows-rs), [Velopack](htt
 [Cal Sans UI](https://github.com/calcom/sans-ui) by Mark Davis, renamed and hinted (SIL OFL 1.1, in
 `crates/rf-app/assets/fonts`).
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-Only files built from this repository by its GitHub Actions release workflow are signed, and every release is approved by hand before it
-is signed. Programs that come from other projects and ship alongside dashfiles are not signed by us.
-
-- Committers and reviewers: [jomerventolero](https://github.com/jomerventolero). Pull requests from other contributors are reviewed by them
-  before they are merged.
-- Approvers: [jomerventolero](https://github.com/jomerventolero).
-
-Privacy: dashfiles has no telemetry. This program will not transfer any information to other networked systems unless specifically
-requested by the user or the person installing or operating it. The connections it can make, and how to turn each off, are listed in
-the [privacy policy](PRIVACY.md).
-
 ## License
 
-MIT, see [LICENSE](LICENSE). The GPUI fork keeps Zed's Apache-2.0 license in its own repository.
-
-## Credits & License
-
-DashFiles is released under the [MIT License](LICENSE). Built on the MIT-licensed upstream codebase originally created by Özer Güzel (`gelenmedya`) and contributors.
+DashFiles is released under the [MIT License](LICENSE). The GPUI fork keeps Zed's Apache-2.0 license in its own repository.
+DashFiles has no telemetry; see the [privacy policy](PRIVACY.md) for the optional connections it can make.
