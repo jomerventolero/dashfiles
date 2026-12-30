@@ -1,0 +1,25 @@
+<!-- DashFiles logo, 16-24 px version: dark slate folder with bolder electric-cyan speed-chevron mark. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="df-s-back" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="0" y2="960">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="df-s-front" gradientUnits="userSpaceOnUse" x1="0" y1="224" x2="0" y2="960">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="df-s-chevron" gradientUnits="userSpaceOnUse" x1="400" y1="320" x2="810" y2="860">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset="0.45" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <path d="M128 64h170c32.5 0 63.4 13.8 85.1 38l18.8 21c21.7 24.2 52.6 38 85.1 38h409c61.86 0 112 50.14 112 112v575c0 61.86-50.14 112-112 112H128c-61.86 0-112-50.14-112-112V176c0-61.86 50.14-112 112-112z" fill="url(#df-s-back)"/>
+  <path d="M128 224h768c61.86 0 112 50.14 112 112v512c0 61.86-50.14 112-112 112H128c-61.86 0-112-50.14-112-112V336c0-61.86 50.14-112 112-112z" fill="url(#df-s-front)"/>
+  <!-- Bold speed dashes for tiny sizes -->
+  <path d="M210 462h178l-34 68H210c-18.78 0-34-15.22-34-34s15.22-34 34-34z" fill="#67e8f9"/>
+  <path d="M174 590h184l-34 68H174c-18.78 0-34-15.22-34-34s15.22-34 34-34z" fill="#22d3ee" opacity="0.82"/>
+  <!-- Larger, bolder chevron for crisp 16-24 px legibility -->
+  <path d="M498 326c14-14 36.8-14 50.8 0l242 242c15.3 15.3 15.3 40.1 0 55.4l-242 242c-14 14-36.8 14-50.8 0l-52-52c-14-14-14-36.8 0-50.8L613 595.7 446 428.8c-14-14-14-36.8 0-50.8l52-52z" fill="url(#df-s-chevron)"/>
+</svg>
